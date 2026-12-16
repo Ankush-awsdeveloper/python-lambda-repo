@@ -39,9 +39,7 @@ jobs:
         with:
           script: |
             const idToken = await core.getIDToken('sts.amazonaws.com');
-
             const payload = JSON.parse(Buffer.from(idToken.split('.')[1], 'base64').toString());
-
             console.log("SUB =", payload.sub);
             console.log("AUD =", payload.aud);
             console.log("ISS =", payload.iss);
