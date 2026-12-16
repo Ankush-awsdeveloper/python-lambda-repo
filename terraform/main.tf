@@ -39,7 +39,7 @@ resource "aws_iam_policy" "iam_policy_for_lambda_role" {
   })
 }
 resource "aws_iam_role_policy_attachment" "attaching_iam_policy_to_lambda_role" {
-  role       = aws_iam_role.lambda_execution_role
+  role       = aws_iam_role.lambda_execution_role.name
   policy_arn = aws_iam_policy.iam_policy_for_lambda_role.arn
 }
 
