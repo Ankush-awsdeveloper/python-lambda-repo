@@ -49,8 +49,8 @@ resource "aws_iam_role_policy_attachment" "attaching_iam_policy_to_lambda_role" 
 
 data "archive_file" "zip_the_python_code" {
   type        = "zip"
-  source_file = "${path.module}/python/"
-  output_path = "${path.module}/python/hello-python.zip"
+  source_dir = "${path.module}/python"
+  output_path = "${path.module}/hello-python.zip"
 }
 
 # Create Lambda Function
