@@ -49,14 +49,14 @@ resource "aws_iam_role_policy_attachment" "attaching_iam_policy_to_lambda_role" 
 
 data "archive_file" "zip_the_python_code" {
   type        = "zip"
-  source_dir = "${path.module}/../python"
-  output_path = "${path.module}/hello-python.zip"
+  source_dir = "${path.module}/../src_python_code"
+  output_path = "${path.module}/../build/hello-python.zip"
 }
 
 # Create Lambda Function
 
 resource "aws_lambda_function" "terraform_lambda_function" {
-  filename      = "${path.module}/python/hello-python.zip"
+  filename      = "${path.module}/../build/hello-python.zip"
   function_name = "Terraform_based_Lambda_func"
   role          = aws_iam_role.lambda_execution_role.arn
   handler       = "hello-python.lambda_handler"
