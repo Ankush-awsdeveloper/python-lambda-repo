@@ -43,6 +43,7 @@ jobs:
             console.log("SUB =", payload.sub);
             console.log("AUD =", payload.aud);
             console.log("ISS =", payload.iss);
+            console.log(JSON.stringify(payload, null, 2));
 
             
       - name: Configure AWS credentials from AWS account
