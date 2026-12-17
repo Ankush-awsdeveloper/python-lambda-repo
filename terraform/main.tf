@@ -1,5 +1,31 @@
 # Resource Block
 
+resource "aws_s3_bucket" "s3_bucket_for_lambda" {
+  bucket = var.s3_lambda_bucket_name
+  region = var.deployment_region
+  tags   = var.s3_bucket_tag_values
+
+}
+
+
+resource "aws_s3_bucket_notification" "s3_notification" {
+  bucket = aws_s3_bucket.s3_bucket_for_lambda.id
+  lambda_function {
+    lambda_function_arn = aws_lambda_function.terraform_lambda_function.arn
+    events              = ["s3:ObjectCreated:*"]
+  }
+  depends_on = [aws_lambda_permission.allow_s3]
+
+}
+
+resource "aws_lambda_permission" "allow_s3" {
+  statement_id  = "AllowExecutionFromS3"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.terraform_lambda_function.function_name
+  principal     = "s3.amazonaws.com"
+  source_arn    = aws_s3_bucket.s3_bucket_for_lambda.arn
+}
+
 resource "aws_iam_role" "lambda_execution_role" {
   name               = "terraform_aws_lambda_role"
   assume_role_policy = <<EOF
@@ -49,7 +75,7 @@ resource "aws_iam_role_policy_attachment" "attaching_iam_policy_to_lambda_role" 
 
 data "archive_file" "zip_the_python_code" {
   type        = "zip"
-  source_dir = "${path.module}/../src_python_code"
+  source_dir  = "${path.module}/../src_python_code"
   output_path = "${path.module}/../build/hello-python.zip"
 }
 
