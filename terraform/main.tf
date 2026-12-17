@@ -82,7 +82,8 @@ data "archive_file" "zip_the_python_code" {
 # Create Lambda Function
 
 resource "aws_lambda_function" "terraform_lambda_function" {
-  filename      = "${path.module}/../build/hello-python.zip"
+  filename      = data.archive_file.zip_the_python_code.output_path
+  source_code_hash = data.archive_file.zip_the_python_code.output_base64sha256
   function_name = "Terraform_based_Lambda_func"
   role          = aws_iam_role.lambda_execution_role.arn
   handler       = "hello-python.lambda_handler"
